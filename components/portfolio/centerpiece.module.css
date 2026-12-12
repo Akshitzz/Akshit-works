@@ -1,0 +1,102 @@
+.stage {
+  position: relative;
+  padding-bottom: 22px;
+}
+
+.stage::after {
+  content: "";
+  position: absolute;
+  inset-inline: var(--divider-inset);
+  bottom: 0;
+  height: 2px;
+  background: var(--divider-horizontal);
+}
+
+.frame {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  align-items: center;
+  aspect-ratio: 1.88;
+  margin-inline: calc(5px - var(--gap));
+  overflow: hidden;
+  background: #050509;
+  mask-image:
+    linear-gradient(to right, transparent, black 3%, black 97%, transparent),
+    linear-gradient(to bottom, transparent, black 6%, black 94%, transparent);
+  mask-composite: intersect;
+}
+
+@media (max-width: 1000px) {
+  .frame { margin-inline-end: -1.5vw }
+}
+
+@media (max-width: 730px) {
+  .frame { margin-inline: -3.5vw }
+}
+
+.scene {
+  position: relative;
+  transform-origin: 61% 48%;
+}
+
+.scene img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.scene svg,
+.scene::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stage { animation: arrive .35s ease-out 50ms backwards }
+  .scene { animation: drift 22s ease-in-out infinite alternate }
+  .scene svg { opacity: 1 }
+  .scene::after {
+    content: "";
+    background: radial-gradient(ellipse 24% 62% at 60% 36%, #dbe7ff66, transparent);
+    animation: glow 8s ease-in-out infinite alternate;
+  }
+  .star { animation: twinkle 4.8s ease-in-out infinite }
+  .star:nth-child(odd) { animation-duration: 6.7s }
+  .streams path {
+    stroke-width: 1.8;
+    stroke-dasharray: 12 108;
+    animation: sweep 8s linear infinite;
+  }
+  .streams path:nth-child(2) { animation-duration: 11s; animation-delay: -4s }
+  .streams path:nth-child(3) { animation-duration: 14s; animation-delay: -10s }
+}
+
+@keyframes arrive {
+  from { opacity: 0; transform: translateY(20px) }
+  to { opacity: 1; transform: translateY(0) }
+}
+
+@keyframes drift {
+  from { transform: scale(1) }
+  to { transform: scale(1.075) translate(-.7%, .6%) }
+}
+
+@keyframes glow {
+  from { opacity: .08 }
+  to { opacity: .65 }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: .06 }
+  45% { opacity: .95 }
+}
+
+@keyframes sweep {
+  from { stroke-dashoffset: 12; opacity: 0 }
+  20%, 75% { opacity: .55 }
+  to { stroke-dashoffset: -108; opacity: 0 }
+}

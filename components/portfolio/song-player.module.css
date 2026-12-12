@@ -1,0 +1,107 @@
+.card {
+  --album: #505648;
+  --inset: clamp(12px, 4cqi, 16px);
+  --art-size: clamp(54px, 22cqi, 78px);
+  position: relative;
+  width: 100%;
+  padding: var(--inset);
+  padding-left: calc(var(--inset) + var(--art-size) + 14px);
+  border-radius: 16px;
+  background: linear-gradient(140deg, var(--album) 30%, #3d4338);
+  color: white;
+}
+
+.card .track,
+.card .track:hover {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(8px, 5cqi, 14px);
+  color: inherit;
+  text-decoration: none;
+}
+
+.cover {
+  position: absolute;
+  left: var(--inset);
+  top: 50%;
+  transform: translateY(-50%);
+  width: var(--art-size);
+  height: auto;
+  border-radius: 6px;
+  box-shadow: 0 3px 12px #0003;
+}
+
+.info {
+  display: grid;
+  gap: 1px;
+  font-size: 13px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.info strong { font-size: 17px; font-weight: 600 }
+.info span { color: #f0f1ed }
+.logo { align-self: start }
+
+.controls {
+  display: flex;
+  gap: clamp(6px, 2.5cqi, 12px);
+  align-items: center;
+  margin-top: 4px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.controls input {
+  flex: 1;
+  min-width: 0;
+  width: 0;
+  margin: 0;
+  height: 32px;
+  appearance: none;
+  background: linear-gradient(white, white) left center no-repeat,
+              linear-gradient(#ffffff50, #ffffff50) left center no-repeat;
+  cursor: pointer;
+}
+
+.controls input::-webkit-slider-thumb {
+  appearance: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: white;
+}
+
+.controls input::-moz-range-thumb {
+  width: 9px;
+  height: 9px;
+  border: 0;
+  border-radius: 50%;
+  background: white;
+}
+
+.play {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  margin-left: auto;
+  border-radius: 50%;
+  color: var(--album);
+  background: white;
+  transition: transform .15s ease-out;
+}
+
+.card :focus-visible { outline-color: white }
+.card .controls a { color: white; text-decoration: underline }
+@media (hover: hover) {
+  .track:hover strong { text-decoration: underline }
+  .play:hover { transform: scale(1.05) }
+}
+.play:active { transform: scale(.96) }
+@container (max-width: 255px) {
+  .logo { width: 16px; height: 16px }
+  .controls input + span { display: none }
+}

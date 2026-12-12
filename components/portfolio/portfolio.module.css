@@ -1,0 +1,281 @@
+.siteFrame { width:min(1400px,94%); margin:auto }
+.skipLink { position:fixed; top:-100px; background:var(--paper); padding:12px; z-index:5 }
+.skipLink:focus { top:0 }
+.masthead,.workHeader,.workControls,.timelineTopline,.footerMain,.footerBottom {
+  display:flex; align-items:center; justify-content:space-between; gap:12px
+}
+.masthead { height:70px }
+
+/* Inset the rules so column and section dividers never form intersections. */
+.masthead, .mainColumn, .sectionNav, .personalRail,
+.projectList li, .readingItem, .experienceList li, .blogList li,
+.siteFooter, .footerBottom { position:relative }
+
+.masthead::after, .sectionNav::before, .sectionNav::after,
+.projectList li::after,
+.readingItem:not(:last-child)::after, .experienceList li::after,
+.blogList li::after, .siteFooter::before,
+.footerBottom::before, .personalRail::before {
+  content:"";
+  position:absolute;
+  inset-inline:var(--divider-inset);
+  height:2px;
+  background:var(--divider-horizontal);
+  pointer-events:none;
+}
+.masthead::after, .sectionNav::after,
+.projectList li::after, .readingItem::after, .experienceList li::after,
+.blogList li::after { bottom:0 }
+.sectionNav::before, .siteFooter::before,
+.footerBottom::before, .personalRail::before { top:0 }
+.personalRail::before { display:none }
+.mainColumn::before, .mainColumn::after {
+  content:"";
+  position:absolute;
+  inset-block:20px;
+  width:2px;
+  background:var(--divider-vertical);
+  pointer-events:none;
+}
+.mainColumn::before { left:0 }
+.mainColumn::after { right:0 }
+.wordmark { font-size:18px; font-weight:500; letter-spacing:-.025em }
+.siteLayout {
+  display:grid;
+  grid-template-columns: 27% minmax(0, 1fr) 27%;
+  --gap:clamp(16px,2vw,30px);
+}
+.siteLayout > * { min-width:0; padding-block:32px 52px }
+.profileRail { padding-right:var(--gap); container-type:inline-size }
+.mainColumn { padding-inline:var(--gap) }
+.personalRail { padding-left:var(--gap) }
+.profileTopline { display:flex; align-items:center; margin-bottom:18px }
+.profileLine { flex:1; height:2px; margin-inline:var(--divider-inset); background:var(--divider-horizontal) }
+.portrait {
+  flex:none;
+  width:80px;
+  height:80px;
+  border-radius:50%;
+  object-fit:cover;
+  outline:1px solid color-mix(in srgb, var(--ink) 15%, transparent);
+  outline-offset:-1px;
+}
+.profileName { font-size:24px; font-weight:500; line-height:1.25; letter-spacing:-.025em }
+.navButton,.footerGroup button { text-transform:capitalize }
+.profileRole { font-size:14px; text-wrap:balance }
+.profileRole,.timelineRole { color:var(--muted); margin-top:3px }
+.profileBio,.timelineDetail,.blogList p,.detailCopy p { font-size:16px; margin-top:16px; text-wrap:pretty }
+.eyebrow,.cardTitle,.workTitle,.footerHeading {
+  font:400 14px/1.45 var(--mono); text-transform:uppercase; letter-spacing:.025em; color:var(--muted)
+}
+.sectionNav { margin:30px 0; padding-block:22px }
+.sectionNav ul { margin-top:12px }
+.navButton,.readingItem,.blogList li,.experienceList li,.projectList button { display:flex; align-items:center; gap:12px; width:100%; padding:10px 0 }
+.sectionNav ul { isolation:isolate }
+.navButton { color:var(--muted); position:relative; transition:color .15s ease-in-out }
+.navHighlight { position:absolute; inset:1px -9px; border-radius:8px; background:var(--highlight); z-index:-1 }
+.headerActions { display:flex; align-items:center; gap:16px }
+.themeSwitch { display:grid; place-items:center; width:36px; height:36px; border:1px solid var(--line); border-radius:50% }
+.themeSwitch span { grid-area:1/1; display:grid; transition:opacity .2s ease-in-out, transform .25s ease-in-out }
+.sun,:global([data-theme="dark"]) .moon { opacity:0; transform:scale(.5) rotate(-35deg); visibility:hidden }
+:global([data-theme="dark"]) .sun { opacity:1; transform:none; visibility:visible }
+.themeSwitch b { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+@media (hover:hover) { .themeSwitch:hover { background:var(--highlight) } }
+.navButtonActive { color:var(--ink); font-weight:500 }
+.navIndex,.readingIndex,.readingYear,.itemCount,.timelineIndex,.timelineTopline span,.blogIndex,.blogTime,.projectListYear,.projectListIndex { font:12px var(--mono); color:var(--muted) }
+.navArrow,.readingYear,.blogTime,.projectListYear { margin-left:auto }
+.navArrow { visibility:hidden }
+.navButtonActive .navArrow { visibility:visible }
+.readingMeta,.projectBlurb,.projectListDescription,.workNote { display:block; color:var(--muted); font-size:14px; margin-top:4px }
+.workSection { scroll-margin:24px; min-height:460px }
+.workSection:focus { outline:none }
+.workHeader { min-height:36px; margin:26px 0 16px }
+.panelStack { overflow:clip; overflow-clip-margin:9px }
+.workTitle span { display:block }
+@media (prefers-reduced-motion:no-preference) {
+  .masthead, .profileTopline, .profileName, .profileRole, .profileBio,
+  .sectionNav, .bookingCard, .workHeader, .panelStack, .cardTitle,
+  .readingItem, .songCard, .quote {
+    animation:reveal .35s ease-out backwards;
+  }
+  .profileTopline, .cardTitle { animation-delay:50ms }
+  .profileName, .readingItem:nth-child(1), .workHeader { animation-delay:100ms }
+  .profileRole, .readingItem:nth-child(2), .panelStack { animation-delay:150ms }
+  .profileBio, .readingItem:nth-child(3) { animation-delay:200ms }
+  .sectionNav, .readingItem:nth-child(4) { animation-delay:250ms }
+  .bookingCard, .songCard { animation-delay:300ms }
+  .quote { animation-delay:350ms }
+  .workTitle span, .workNote, .viewToggle, .clearButton { animation:labelIn .21s ease-out backwards }
+}
+@keyframes reveal {
+  from { opacity:0; transform:translateY(20px) }
+  to { opacity:1; transform:translateY(0) }
+}
+@keyframes labelIn {
+  from { opacity:0; transform:translateY(5px); filter:blur(3px) }
+  to { opacity:1; transform:translateY(0); filter:blur(0) }
+}
+.viewToggle { display:flex; gap:10px; isolation:isolate }
+.viewToggle button { position:relative }
+.viewToggle button span { position:absolute; inset:auto 3px 2px; border-bottom:1px solid var(--ink) }
+.viewToggle button,.clearButton,.backButton { padding:6px 3px; font-size:14px; color:var(--muted) }
+.viewToggle button[aria-pressed=true],.clearButton { color:var(--ink) }
+.projectGrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px 16px }
+.projectCard { display:flex; flex-direction:column; border-radius:8px; text-align:left }
+.projectVisual,.detailVisual { width:100%; position:relative; display:grid; place-items:center; overflow:hidden; height:126px; border-radius:9px; filter:var(--image); background:var(--base); color:var(--art) }
+.visualStamp,.visualCaption,.detailIndex { position:absolute; top:12px; left:14px; font:11px var(--mono) }
+.visualCaption { left:auto; right:14px }
+.visualShape { width:84px; height:84px; transition:transform .45s ease, color .24s ease-in-out }
+
+.motifGrid { --base:#dbe5d3; --art:#2c5842 }
+.motifGrid .visualShape { background:repeating-linear-gradient(90deg,currentColor 0 6px,transparent 6px 10px); border-radius:50%; rotate:35deg; box-shadow:14px 0 currentColor }
+.motifStripes { --base:#f6d8c0; --art:#ac4420 }
+.motifStripes .visualShape { rotate:-28deg; border:3px solid; background:linear-gradient(90deg,transparent 48%,currentColor 48% 52%,transparent 52%),linear-gradient(transparent 48%,currentColor 48% 52%,transparent 52%); box-shadow:inset 0 0 0 9px var(--base),inset 0 0 0 12px currentColor }
+.motifDots { --base:#dae3ed; --art:#324c74 }
+.motifDots .visualShape { background:repeating-conic-gradient(currentColor 0 11deg,transparent 11deg 22.5deg); border-radius:50% }
+.motifCross { --base:#ebe5d1; --art:#675525 }
+.motifCross .visualShape { background:repeating-linear-gradient(0deg,currentColor 0 9px,transparent 9px 14px); transform:skewY(-16deg) }
+.motifRings { --base:#e6dfeb; --art:#614872 }
+.motifRings .visualShape { background:repeating-radial-gradient(circle,currentColor 0 4px,transparent 4px 9px); border-radius:50% }
+.projectCard:last-child .motifGrid { --base:#cde1dc; --art:#215653 }
+.projectCard:last-child .visualShape { border-radius:0; clip-path:polygon(50% 0,100% 100%,0 100%); rotate:0deg }
+.projectInfo { width:100%; display:grid; grid-template-columns:1fr auto; padding:10px 1px 0 }
+.projectName,.projectListTitle,.readingTitle { font-weight:500; letter-spacing:-.02em }
+.projectName { font-size:17px }
+.projectBlurb { grid-column:1/-1 }
+
+.projectList button,.experienceList li,.blogList li { padding:20px 8px }
+.projectListDescription { flex:1 }
+.timelineContent { flex:1 }
+.timelineTopline { flex-wrap:wrap }
+.experienceList li,.readingItem { align-items:baseline }
+.detailVisual { height:200px; border-radius:14px; margin:14px 0 }
+.detailStat { display:flex; align-items:baseline; gap:10px; margin-top:18px }
+.detailStat strong { font-size:40px }
+.drawCanvas { display:grid; touch-action:none; gap:4px }
+.drawCell { aspect-ratio:1; background:var(--cell); border-radius:4px }
+.drawCell:hover { outline:1px solid var(--ink) }
+.drawCellFilled { background:var(--ink) }
+
+.detailCopy h3,.timelineTopline h3,.blogList h3 { font-weight:500; letter-spacing:-.025em }
+.cardTitle { margin-bottom:10px }
+.readingItem { padding:16px 0; gap:9px; line-height:1.4 }
+.readingItem:last-child { padding-bottom:0 }
+.playerStack { min-width:0; align-self:start; margin-top:24px }
+.songCard { container-type:inline-size }
+.quote {
+  position:relative;
+  margin:24px 0 0;
+  padding:24px 16px;
+  border:1px solid var(--divider-color);
+  border-radius:10px;
+  background:var(--surface);
+  box-shadow:inset 0 2px 4px #0000000d;
+  color:var(--muted);
+  font:italic 14px/1.55 var(--mono);
+}
+.quote svg {
+  position:absolute;
+  top:50%;
+  left:14px;
+  transform:translateY(-50%);
+  width:min(32%, 92px);
+  opacity:.065;
+  pointer-events:none;
+}
+.quote blockquote { margin:0; text-wrap:balance }
+.quote figcaption { margin-top:6px; text-align:right; font-size:13px }
+.bookingCard {
+  display:flex;
+  align-items:center;
+  width:100%;
+  min-height:clamp(94px,30cqi,102px);
+  gap:clamp(10px,4cqi,16px);
+  padding:12px clamp(12px,4cqi,16px);
+  border:1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+  border-radius:16px;
+  background:linear-gradient(140deg,var(--surface),var(--highlight));
+  transition:border-color .2s ease-in-out;
+}
+.calendar {
+  flex:none;
+  width:clamp(44px,18cqi,62px);
+  filter:drop-shadow(0 3px 3px #0001);
+  transform:rotate(-6deg);
+  transition:transform .25s ease-in-out;
+}
+.bookingCopy { display:grid; gap:5px; line-height:1.3 }
+.bookingCopy strong { font-size:clamp(15px,5cqi,17px); font-weight:600; letter-spacing:-.02em; text-wrap:balance }
+.bookingCopy > span { font-size:14px; color:var(--muted) }
+.bookingCopy > span span { display:inline-block; transition:transform .2s ease-in-out }
+.siteFooter { background:var(--surface); padding:48px 5%; }
+.footerMain,.footerBottom,.nowPlaying { max-width:640px; margin:auto; color:var(--muted); font-size:14px }
+.footerMain { align-items:flex-start; gap:34px }
+.footerHeading { font-family:inherit; font-size:12px; font-weight:500; letter-spacing:.06em; margin-bottom:16px }
+.footerGroup nav { display:flex; flex-wrap:wrap; gap:6px 24px; max-width:390px; color:var(--ink) }
+.socialLinks,.footerGroup .socialLinks { display:flex; gap:4px; flex-wrap:nowrap }
+.social { display:grid; place-items:center; width:34px; height:38px; transition:transform .18s ease-in-out }
+.social svg > * { transition:fill .18s ease-in-out }
+.social:not(:hover, :focus-visible, :active) svg > * { fill:var(--muted) }
+.social:active { transform:scale(.96) }
+.footerBottom { margin-top:40px; padding-top:24px }
+.signature { font:italic 32px 'Segoe Script','Brush Script MT',cursive; letter-spacing:-.08em; transform:rotate(-5deg); color:var(--ink) }
+.nowPlaying { display:block; margin-top:12px }
+@media (hover:hover) {
+  .navButton:hover,.siteFrame a:hover,.siteFooter a:hover,.footerGroup button:hover,.viewToggle button:hover,.backButton:hover { color:var(--ink); text-decoration:underline dotted; text-underline-offset:5px }
+  .navButton:hover .navArrow { visibility:visible }
+  .projectCard:hover .visualShape {
+    transform:rotate(-7deg) scale(1.06);
+    /* The card's grayscale filter also inverts its colors in dark mode. */
+    color:color-mix(in srgb, var(--art), light-dark(white, black) 35%);
+  }
+  .projectList button:hover { background:var(--highlight) }
+  .social:hover { transform:translateY(-2px) }
+  .siteFrame .bookingCard:hover { border-color:var(--line); text-decoration:none }
+  .bookingCard:hover .calendar { transform:rotate(0) translateY(-2px) }
+  .bookingCard:hover .bookingCopy > span { color:var(--ink) }
+  .bookingCard:hover .bookingCopy > span span { transform:translate(2px,-2px) }
+}
+@media(max-width:1000px) {
+  .siteLayout { --rail:35%; grid-template-columns:var(--rail) minmax(0,1fr) }
+  .mainColumn { padding-right:0 }
+  .personalRail { grid-column:1/-1; display:grid; grid-template-columns:minmax(0,1fr) calc(var(--rail) - var(--gap)); gap:24px; padding-left:0 }
+  .mainColumn::after { display:none }
+  .personalRail::before { display:block }
+  .playerStack { margin-top:0 }
+}
+@media(max-width:730px) {
+  .siteFrame { width:90% }
+  .masthead { height:56px }
+  .headerActions { gap:8px }
+  .headerActions .socialLinks { gap:0 }
+  .headerActions .social { width:30px }
+  .siteLayout,.personalRail { display:block }
+  .playerStack { margin-top:24px }
+  .siteLayout > * { padding:22px 0 }
+  .mainColumn::before, .sectionNav::before, .sectionNav::after { display:none }
+  .profileCard { display:flex; align-items:flex-start; gap:14px }
+  .portrait { width:60px; height:60px }
+  .profileName { font-size:20px }
+  .profileBio { font-size:15px; margin-top:8px }
+  .sectionNav { margin:16px 0 0; padding:0 }
+  .sectionNav ul { display:flex; gap:4px 16px; flex-wrap:wrap }
+  .navButton { font-size:14px; padding:6px 0 }
+  .navHighlight { inset:0 -5px }
+  .navIndex,.navArrow,.sectionNav .eyebrow,.itemCount,.projectListDescription { display:none }
+  .bookingCard { margin-top:18px }
+  .siteLayout .mainColumn { padding-top:0 }
+  .projectGrid { gap:18px 12px }
+  .projectVisual { height:108px }
+  .visualShape { width:58px; height:58px }
+  .footerMain { flex-direction:column }
+  .footerBottom { flex-wrap:wrap }
+}
+@media(max-width:380px) {
+  .wordmark { font-size:15px }
+  .masthead,.headerActions { gap:4px }
+  .headerActions .social { width:27px }
+  .themeSwitch { width:30px; height:30px }
+  .projectGrid { grid-template-columns:1fr }
+  .workHeader { flex-wrap:wrap }
+}
