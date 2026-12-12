@@ -22,7 +22,7 @@ export function SiteFooter({ onViewChange }: { onViewChange: (view: ViewId) => v
         </div>
       </div>
       <div className={styles.footerBottom}>
-        <span>© 2026 {profile.name}. All rights reserved.</span>
+        {/* <span>© 2026 {profile.name}. All rights reserved.</span> */}
         <span className={styles.signature}>Akshit</span>
       </div>
     </footer>
