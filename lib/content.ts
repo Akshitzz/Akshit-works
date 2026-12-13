@@ -1,12 +1,10 @@
-/** Starter copy. Replace the fields in this file with your own. */
-
 export const profile = {
   name: "Akshit Sachdeva",
   photo: "/akshit.jpg",
   role: "AI ✦ Systems ✦ Design Engineer",
   interests: ["software", "AI harnesses"],
   linkedin: "https://www.linkedin.com/in/akshit-sachdeva-130854241/",
-  github: "https://github.com/",
+  github: "https://github.com/Akshitzz",
   email: "akshitsachdeva36@gmail.com",
   booking: "https://cal.com/akshit-sachdeva-1674cd/30min",
 };
@@ -21,106 +19,28 @@ export const sections = [
 export type SectionId = (typeof sections)[number]["id"];
 export type ViewId = SectionId;
 
+export const sectionPages = {
+  experience: { href: "/work", action: "Full experience" },
+  projects: { href: "/projects", action: "All projects" },
+  blogs: { href: "/blog", action: "All posts" },
+} as const;
+
 export const experience = [
   {
-    place: "Independent",
+    place: "Appzeto",
     role: profile.role,
-    span: "2024 — now",
-    detail: "Interfaces, design systems, and the glue between a sketch and a shipped screen.",
+    span: "Jun 2025 — Aug 2025",
+    detail: "Built interfaces and reusable components for a shared design system.",
+    tools: ["React", "Vite", "Node.js", "Express"],
+    current: false,
   },
   {
-    place: "Product studio",
-    role: "Frontend engineer",
-    span: "2022 — 2024",
-    detail: "Shipped web products with small teams. Cared about the empty states.",
-  },
-  {
-    place: "Early work",
-    role: "Engineering",
-    span: "2019 — 2022",
-    detail: "Learned by building tools people actually opened a second time.",
-  },
-] as const;
-
-export const projects = [
-  {
-    index: "01",
-    title: "Field",
-    year: "2025",
-    stat: "12",
-    statLabel: "screens",
-    blurb: "A writing tool that stays out of the sentence.",
-    motif: "grid",
-  },
-  {
-    index: "02",
-    title: "Court",
-    year: "2025",
-    stat: "02",
-    statLabel: "sports",
-    blurb: "Scoring for people who would rather be playing.",
-    motif: "stripes",
-  },
-  {
-    index: "03",
-    title: "Northwind",
-    year: "2024",
-    stat: "48",
-    statLabel: "tokens",
-    blurb: "A type and color system with a few strong opinions.",
-    motif: "dots",
-  },
-  {
-    index: "04",
-    title: "Ledger",
-    year: "2024",
-    stat: "01",
-    statLabel: "job",
-    blurb: "Quiet finance UI. Numbers in mono, everything else hushed.",
-    motif: "cross",
-  },
-  {
-    index: "05",
-    title: "Signal",
-    year: "2023",
-    stat: "30",
-    statLabel: "reads",
-    blurb: "A reading list that remembers where you stopped.",
-    motif: "rings",
-  },
-  {
-    index: "06",
-    title: "Atlas",
-    year: "2023",
-    stat: "06",
-    statLabel: "maps",
-    blurb: "Wayfinding for a campus that kept rearranging itself.",
-    motif: "grid",
-  },
-] as const;
-
-export type Project = (typeof projects)[number];
-
-export const blogs = [
-  {
-    title: "Lines that hold a layout",
-    dek: "Why a dotted rule can do more work than a card shadow.",
-    time: "6 min",
-  },
-  {
-    title: "Mono is for facts",
-    dek: "Ratings, dates, and durations get a different voice than prose.",
-    time: "4 min",
-  },
-  {
-    title: "Empty space is a section",
-    dek: "Not every column needs to be filled to feel finished.",
-    time: "5 min",
-  },
-  {
-    title: "Build the toy first",
-    dek: "A small interactive thing teaches the page what it wants to be.",
-    time: "8 min",
+    place: "Freelance work",
+    role: "Full Stack Engineer",
+    span: "2025 — now",
+    detail: "Built web products with small teams, from the first screen to the API behind it.",
+    tools: ["React", "Vite", "Node.js", "Express"],
+    current: true,
   },
 ] as const;
 

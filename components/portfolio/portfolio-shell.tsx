@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { MotionConfig } from "framer-motion";
-import { profile, projects, sections, type Project, type ViewId } from "@/lib/content";
+import { profile, sections, type ViewId } from "@/lib/content";
 import { SoundToggle } from "@/components/ui/sound";
 import { MainColumn } from "./main-column";
 import { PersonalSidebar } from "./personal-sidebar";
@@ -26,12 +26,10 @@ function initialCells() {
 export function PortfolioShell() {
   const [view, setView] = useState<ViewId>(sections[0].id);
   const [layout, setLayout] = useState<"grid" | "list">("grid");
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [cells, setCells] = useState<boolean[]>(initialCells);
 
   function changeView(nextView: ViewId, fromFooter = false) {
     setView(nextView);
-    setSelectedProject(null);
     const work = document.getElementById("work");
     if (!work) return;
     if (fromFooter) work.focus({ preventScroll: true });
@@ -50,9 +48,6 @@ export function PortfolioShell() {
     });
   }
 
-  function openProject(index: string) {
-    setSelectedProject(projects.find((project) => project.index === index) ?? null);
-  }
 
   return (
     <MotionConfig reducedMotion="user">
@@ -72,11 +67,8 @@ export function PortfolioShell() {
           <MainColumn
             view={view}
             layout={layout}
-            selectedProject={selectedProject}
             cells={cells}
             onLayoutChange={setLayout}
-            onProjectOpen={openProject}
-            onProjectClose={() => setSelectedProject(null)}
             onPaintCell={paintCell}
             onClearGrid={() => setCells(Array.from({ length: columns * rows }, () => false))}
           />

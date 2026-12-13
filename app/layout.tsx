@@ -1,5 +1,7 @@
+import { ViewTransition } from "react";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { Analytics } from "@vercel/analytics/next";
 import { SoundEffects } from "@/components/ui/sound";
 import { profile } from "@/lib/content";
 import "./globals.css";
@@ -11,13 +13,14 @@ const schibsted = localFont({
 });
 
 export const metadata: Metadata = {
-  title: `${profile.name} `,
+  title: { default: profile.name, template: `%s · ${profile.name}` },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={schibsted.className}
     >
@@ -35,7 +38,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         ` }} />
       </head>
       <body>
-        <SoundEffects>{children}</SoundEffects>
+        <SoundEffects>
+          <ViewTransition>{children}</ViewTransition>
+        </SoundEffects>
+        <Analytics />
       </body>
     </html>
   );

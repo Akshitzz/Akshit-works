@@ -1,0 +1,107 @@
+.header, .page {
+  width:min(640px, 90%);
+  margin-inline:auto;
+}
+.header {
+  position:sticky;
+  top:0;
+  z-index:5;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  height:60px;
+  background:color-mix(in srgb,var(--paper) 84%, transparent);
+  backdrop-filter:blur(14px);
+}
+.header nav { display:flex; gap:clamp(12px, 3vw, 23px); margin-right:auto }
+.header a { font-size:14px; font-weight:500; color:var(--muted) }
+.header a[aria-current], .header a:hover { color:var(--ink) }
+.page { min-height:calc(100svh - 340px); padding:33px 0 84px }
+.intro { margin-bottom:36px; scroll-margin-top:100px }
+.intro h1 { font-size:24px; line-height:1.25; font-weight:600; letter-spacing:-.03em }
+.intro p { color:var(--muted); margin-top:5px }
+.story { padding-top:16px; scroll-margin-top:120px }
+.back { display:inline-flex; align-items:center; gap:8px; font-size:14px; margin-bottom:38px }
+.back span { transition:transform .18s ease-out; font-size:17px }
+.back:hover span { transform:translateX(-3px) }
+.title { margin:38px 0 31px; border-bottom:1px solid var(--divider-color); padding-bottom:24px }
+.back + .title { margin-top:0 }
+.title h1 { font:400 clamp(38px,6vw,54px)/1.1 Georgia,serif; letter-spacing:-.052em; text-wrap:balance }
+.title p { font-size:clamp(17px,2.8vw,20px); line-height:1.5; color:var(--muted); margin-top:18px }
+.meta, .tools, .actions { display:flex; align-items:center; flex-wrap:wrap; gap:9px }
+.meta { margin-top:16px; font-size:13px; color:var(--muted); justify-content:space-between; row-gap:16px }
+.meta :is(a,button) {
+  display:inline-flex; align-items:center; gap:6px; border-radius:8px; color:var(--ink);
+  padding:6px 11px; background:var(--surface); border:1px solid var(--divider-color);
+  transition:transform .18s ease-out;
+}
+.actions a:first-child { color:var(--paper); background:var(--ink) }
+:global([data-theme="dark"]) .actions img { filter:invert(1) }
+.meta :is(a,button):hover { transform:translateY(-2px) }
+.prose section { margin-top:38px; scroll-margin-top:88px }
+.prose h2 { font-size:22px; font-weight:600; line-height:1.35; letter-spacing:-.03em; text-wrap:balance }
+.prose p { margin-top:14px; font-size:17px; line-height:1.8; text-wrap:pretty; color:color-mix(in srgb,var(--ink) 82%,var(--paper)) }
+.prose pre {
+  margin:20px 0 0;
+  padding:16px;
+  overflow-x:auto;
+  border:1px solid var(--divider-color);
+  border-radius:10px;
+  background:var(--surface);
+  font-size:14px;
+  line-height:1.65;
+  tab-size:2;
+}
+.source {
+  display:inline-block;
+  margin-top:16px;
+  font-size:14px;
+  color:var(--muted);
+  text-decoration:underline;
+  text-decoration-color:var(--divider-color);
+  text-underline-offset:4px;
+}
+.source:hover { color:var(--ink); text-decoration-color:currentColor }
+.screen { display:block; margin-top:30px }
+.screen img { display:block; width:100%; height:auto; border-radius:12px; outline:1px solid var(--divider-color) }
+.next { margin-top:54px; border-top:1px solid var(--divider-color); display:grid; gap:4px; padding-top:23px }
+.next small { color:var(--muted) }
+.next span { font-size:18px; font-weight:500; letter-spacing:-.02em }
+.progress {
+  position:fixed;
+  z-index:6;
+  bottom:max(18px, env(safe-area-inset-bottom));
+  left:50%;
+  transform:translateX(-50%);
+  background:var(--ink);
+  color:var(--paper);
+  box-shadow:0 4px 18px #0002;
+  border-radius:22px;
+  width:min(290px, 88vw);
+  font-size:13px;
+}
+.progress summary { display:flex; gap:10px; padding:9px 12px 9px 17px; align-items:center; cursor:pointer; list-style:none }
+.progress summary::-webkit-details-marker { display:none }
+.progress summary::before { content:""; background:currentColor; width:7px; height:7px; border-radius:50%; flex:none }
+.progress summary span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; flex:1 }
+.progress nav { max-height:calc(100dvh - 116px); overflow-y:auto; position:absolute; padding:7px; border-radius:16px; width:100%; bottom:calc(100% + 8px); background:inherit; box-shadow:inherit }
+.progress a { display:block; padding:8px 10px; border-radius:10px }
+.progress a[aria-current], .progress a:hover { background:color-mix(in srgb,var(--paper) 18%, transparent) }
+@media(max-width:480px) {
+  .header { gap:6px }
+  .header a { font-size:13px }
+  .header nav { gap:10px }
+  .page { padding-top:24px }
+  .prose p { font-size:16px }
+  .prose pre { padding:12px; font-size:13px; white-space:pre-wrap; overflow-wrap:anywhere }
+  .title h1 { font-size:37px }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .intro, .back, .title h1, .title p, .meta, .prose, .progress nav {
+    animation:appear .36s cubic-bezier(.2,.7,.3,1) backwards;
+  }
+  .title p { animation-delay:55ms }
+  .meta { animation-delay:100ms }
+  .prose { animation-delay:150ms }
+}
+@keyframes appear { from { opacity:0; filter:blur(4px); transform:translateY(10px) } }
