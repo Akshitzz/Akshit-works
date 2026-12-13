@@ -11,8 +11,7 @@ const schibsted = localFont({
 });
 
 export const metadata: Metadata = {
-  title: `${profile.name} — ${profile.role}`,
-  description: "Akshit Sachdeva’s experience, projects, blogs and reading list.",
+  title: `${profile.name} `,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

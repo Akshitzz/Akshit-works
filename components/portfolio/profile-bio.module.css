@@ -1,3 +1,4 @@
+.paragraph { color: var(--muted) }
 .topic, .details {
   display: inline-flex;
   align-items: center;
@@ -5,21 +6,23 @@
   vertical-align: baseline;
   white-space: nowrap;
   font-weight: 500;
+  color: var(--ink);
   transition: color .15s ease-in-out, transform .15s ease-in-out;
 }
 
-.topic { --accent: light-dark(#5344d9, #afa5ff) }
+.topic { display: inline-grid; --accent: light-dark(#5344d9, #afa5ff) }
 .details { --accent: light-dark(#ca2757, #ff7999) }
 .topic svg, .details svg { width: 1em; height: 1em; transition: rotate .2s ease-in-out, scale .2s ease-in-out }
-.words { display: inline-grid; text-align: center }
-.words span { grid-area: 1 / 1 }
-.words span[aria-hidden="true"] { pointer-events: none }
+.topic span { grid-area: 1 / 1; display: flex; align-items: center; gap: 4px }
+.topic span[aria-hidden="true"] { pointer-events: none }
 
 .details[aria-pressed="true"] svg { color: var(--accent) }
-.topic:is(:focus-visible, :active), .details:is(:focus-visible, :active) { color: var(--accent) }
+.paragraph:focus-within button { color: var(--accent) }
 .topic:active, .details:active { transform: scale(.96) }
 @media (hover: hover) {
-  .topic:hover, .details:hover { color: var(--accent) }
-  .topic:hover svg { rotate: -12deg; scale: 1.12 }
-  .details:hover svg { rotate: 8deg; scale: 1.1 }
+  .paragraph:hover button { color: var(--accent) }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .paragraph:hover .topic svg { rotate: -12deg; scale: 1.12 }
+  .paragraph:hover .details svg { rotate: 8deg; scale: 1.1 }
 }

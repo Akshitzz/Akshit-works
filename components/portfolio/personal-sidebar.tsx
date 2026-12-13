@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { motion } from "framer-motion";
 import { quote, reading } from "@/lib/content";
 import { SongPlayer } from "./song-player";
 import styles from "./portfolio.module.css";
@@ -6,16 +8,40 @@ export function PersonalSidebar() {
   return (
     <aside className={styles.personalRail} aria-label="A few personal things">
       <section aria-labelledby="reading-title">
-        <h2 className={styles.cardTitle} id="reading-title">Reading list</h2>
+        <h2 className={styles.cardTitle} id="reading-title">Engineering stuff i am reading</h2>
         <ul>
-          {reading.map((item, index) => (
+          {reading.map((item) => (
             <li className={styles.readingItem} key={item.title}>
-              <span className={styles.readingIndex}>{String(index + 1).padStart(2, "0")}</span>
-              <span>
-                <span className={styles.readingTitle}>{item.title}</span>
-                <span className={styles.readingMeta}>{item.by} <span aria-hidden="true">·</span> {item.kind}</span>
-              </span>
-              <span className={styles.readingYear}>{item.meta}</span>
+              <motion.a
+                className={styles.readingLink}
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                initial="hidden"
+                animate="hidden"
+                whileHover="visible"
+                whileFocus="visible"
+                whileTap="visible"
+              >
+                <span>
+                  <span className={styles.readingTitle}>{item.title}</span>
+                  <span className={styles.readingMeta}>{item.by} <span aria-hidden="true">·</span> {item.kind}</span>
+                </span>
+                <motion.span
+                  className={styles.readingCover}
+                  aria-hidden="true"
+                  variants={{
+                    hidden: { opacity: 0, y: 15, scale: 0.65, rotate: 0 },
+                    visible: { opacity: 1, y: -6, scale: 1, rotate: 6 },
+                  }}
+                  transition={{
+                    type: "spring", stiffness: 400, damping: 25,
+                    opacity: { duration: 0.14 },
+                  }}
+                >
+                  <Image src={item.cover} alt="" width={64} height={84} unoptimized />
+                </motion.span>
+              </motion.a>
             </li>
           ))}
         </ul>

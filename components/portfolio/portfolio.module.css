@@ -70,7 +70,7 @@
 }
 .sectionNav { margin:30px 0; padding-block:22px }
 .sectionNav ul { margin-top:12px }
-.navButton,.readingItem,.blogList li,.experienceList li,.projectList button { display:flex; align-items:center; gap:12px; width:100%; padding:10px 0 }
+.navButton,.blogList li,.experienceList li,.projectList button { display:flex; align-items:center; gap:12px; width:100%; padding:10px 0 }
 .sectionNav ul { isolation:isolate }
 .navButton { color:var(--muted); position:relative; transition:color .15s ease-in-out }
 .navHighlight { position:absolute; inset:1px -9px; border-radius:8px; background:var(--highlight); z-index:-1 }
@@ -82,8 +82,8 @@
 .themeSwitch b { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
 @media (hover:hover) { .themeSwitch:hover { background:var(--highlight) } }
 .navButtonActive { color:var(--ink); font-weight:500 }
-.navIndex,.readingIndex,.readingYear,.itemCount,.timelineIndex,.timelineTopline span,.blogIndex,.blogTime,.projectListYear,.projectListIndex { font:12px var(--mono); color:var(--muted) }
-.navArrow,.readingYear,.blogTime,.projectListYear { margin-left:auto }
+.navIndex,.itemCount,.timelineIndex,.timelineTopline span,.blogIndex,.blogTime,.projectListYear,.projectListIndex { font:12px var(--mono); color:var(--muted) }
+.navArrow,.blogTime,.projectListYear { margin-left:auto }
 .navArrow { visibility:hidden }
 .navButtonActive .navArrow { visibility:visible }
 .readingMeta,.projectBlurb,.projectListDescription,.workNote { display:block; color:var(--muted); font-size:14px; margin-top:4px }
@@ -102,7 +102,7 @@
   .profileName, .readingItem:nth-child(1), .workHeader { animation-delay:100ms }
   .profileRole, .readingItem:nth-child(2), .panelStack { animation-delay:150ms }
   .profileBio, .readingItem:nth-child(3) { animation-delay:200ms }
-  .sectionNav, .readingItem:nth-child(4) { animation-delay:250ms }
+  .sectionNav { animation-delay:250ms }
   .bookingCard, .songCard { animation-delay:300ms }
   .quote { animation-delay:350ms }
   .workTitle span, .workNote, .viewToggle, .clearButton { animation:labelIn .21s ease-out backwards }
@@ -148,7 +148,7 @@
 .projectListDescription { flex:1 }
 .timelineContent { flex:1 }
 .timelineTopline { flex-wrap:wrap }
-.experienceList li,.readingItem { align-items:baseline }
+.experienceList li { align-items:baseline }
 .detailVisual { height:200px; border-radius:14px; margin:14px 0 }
 .detailStat { display:flex; align-items:baseline; gap:10px; margin-top:18px }
 .detailStat strong { font-size:40px }
@@ -159,8 +159,35 @@
 
 .detailCopy h3,.timelineTopline h3,.blogList h3 { font-weight:500; letter-spacing:-.025em }
 .cardTitle { margin-bottom:10px }
-.readingItem { padding:16px 0; gap:9px; line-height:1.4 }
-.readingItem:last-child { padding-bottom:0 }
+.readingItem { line-height:1.4 }
+.readingItem:is(:hover,:focus-within) { z-index:1 }
+.readingLink {
+  --cover-width:clamp(48px, 20cqi, 64px);
+  display:flex;
+  align-items:center;
+  position:relative;
+  padding:16px calc(var(--cover-width) + 18px) 16px 0;
+}
+.personalRail > section { container-type:inline-size }
+.readingCover {
+  position:absolute;
+  right:6px;
+  width:var(--cover-width);
+  pointer-events:none;
+  transform-origin:bottom center;
+}
+.readingCover img {
+  display:block;
+  width:100%;
+  height:auto;
+  border-radius:2px 4px 4px 2px;
+  box-shadow:0 4px 10px #0003, 0 0 0 1px #80808030;
+}
+.siteFrame .readingLink:hover { text-decoration:none }
+@media (prefers-reduced-motion:reduce) {
+  .readingCover { transform:none !important }
+}
+.readingItem:last-child .readingLink { padding-bottom:0 }
 .playerStack { min-width:0; align-self:start; margin-top:24px }
 .songCard { container-type:inline-size }
 .quote {
@@ -272,6 +299,7 @@
   .footerBottom { flex-wrap:wrap }
 }
 @media(max-width:380px) {
+  .profileLine { display:none }
   .wordmark { font-size:15px }
   .masthead,.headerActions { gap:4px }
   .headerActions .social { width:27px }
