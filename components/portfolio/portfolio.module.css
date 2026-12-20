@@ -257,11 +257,16 @@
   .footerMain { flex-direction:column }
   .footerBottom { flex-wrap:wrap }
 }
-@media(max-width:380px) {
+@media(max-width:390px) {
   .profileLine { display:none }
   .wordmark { font-size:15px }
   .masthead,.headerActions { gap:4px }
   .headerActions .social { width:27px }
   .themeSwitch { width:30px; height:30px }
   .workHeader { flex-wrap:wrap }
+}
+@media(max-width:340px) {
+  .wordmark { font-size:14px }
+  .headerActions { gap:2px }
+  .headerActions .social { width:25px }
 }

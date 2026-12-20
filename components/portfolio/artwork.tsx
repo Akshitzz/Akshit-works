@@ -15,6 +15,27 @@ function Terminal() {
   );
 }
 
+function StudentLibrary() {
+  return (
+    <>
+      <g transform="rotate(-9 136 78)">
+        <rect x="89" y="16" width="96" height="120" rx="7" />
+        <path d="M105 35h41m-41 14h60m-60 14h60m-60 14h32m-32 22h30m-30 13h51" />
+      </g>
+      <rect x="149" y="24" width="92" height="115" rx="7" fill="var(--sheet)" />
+      <path d="M165 44h35m-35 17h59m-59 13h41m-41 31h59m-59 13h44" />
+      <path d="M226 45h58a8 8 0 0 1 8 8v31a8 8 0 0 1-8 8h-31l-17 14V92h-10a8 8 0 0 1-8-8V53a8 8 0 0 1 8-8Z" fill="var(--sheet)" />
+      {[240, 255, 270].map(x => <circle key={x} cx={x} cy="69" r="2.5" fill="currentColor" />)}
+    </>
+  );
+}
+
+const projectCovers = {
+  pikka: Terminal,
+  "mmdu-social": StudentLibrary,
+  "manzil-ai": Campus,
+} satisfies Record<Project["slug"], () => React.ReactNode>;
+
 function Campus() {
   return (
     <>
@@ -79,6 +100,7 @@ function Sketch({ slug }: { slug: Post["slug"] }) {
 
 export function Artwork({ item }: { item: Project | Post }) {
   const project = "label" in item;
+  const Cover = project ? projectCovers[item.slug] : null;
   return (
     <div
       className={styles.art}
@@ -91,7 +113,8 @@ export function Artwork({ item }: { item: Project | Post }) {
       </div>
       <svg viewBox="0 0 360 156" fill="none" stroke="currentColor" strokeWidth="1.6"
         strokeLinecap="round" strokeLinejoin="round">
-        {item.slug === "pikka" ? <Terminal /> : item.slug === "manzil-ai" ? <Campus /> : <Sketch slug={item.slug} />}
+        {Cover && <Cover />}
+        {!project && <Sketch slug={item.slug} />}
       </svg>
       <span className={styles.byline}>@Akshitzz</span>
     </div>

@@ -5,6 +5,7 @@ export const profile = {
   interests: ["software", "AI harnesses"],
   linkedin: "https://www.linkedin.com/in/akshit-sachdeva-130854241/",
   github: "https://github.com/Akshitzz",
+  leetcode: "https://leetcode.com/u/akshitzz/",
   email: "akshitsachdeva36@gmail.com",
   booking: "https://cal.com/akshit-sachdeva-1674cd/30min",
 };

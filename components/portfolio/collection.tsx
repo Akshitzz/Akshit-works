@@ -7,6 +7,7 @@ import { Artwork } from "./artwork";
 import styles from "./collection.module.css";
 
 const icons = {
+  MongoDB: "Mongodb",
   React: "React", Vite: "Vite", "Node.js": "Nodedotjs", Express: "Express",
   "Next.js": "Nextdotjs", TypeScript: "Typescript", Rust: "Rust", Tauri: "Tauri",
   Bun: "Bun", Drizzle: "Drizzle", PostgreSQL: "Postgresql", "Tailwind CSS": "Tailwindcss",
